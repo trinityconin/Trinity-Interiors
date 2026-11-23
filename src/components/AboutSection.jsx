@@ -53,7 +53,7 @@ export default function AboutSection({ onBookClick }) {
 
             <div className="space-y-6 text-sm sm:text-base text-ivory/80 font-light leading-relaxed mb-10">
               <p>
-                Trinity Constructions and Interiors is a residential architectural and turnkey interior studio serving homeowners across Hyderabad, Bengaluru, Tirupati, and Kurnool. We believe that a true home is not just an assembly of decorative objects, but a tailored environment built around the rituals, rhythms, and habits of the people who dwell inside it.
+                Trinity Constructions and Interiors is a residential architectural and turnkey interior studio serving homeowners across Banglore, Hyderabad, Tirupati, and Kurnool. We believe that a true home is not just an assembly of decorative objects, but a tailored environment built around the rituals, rhythms, and habits of the people who dwell inside it.
               </p>
               <p>
                 Our philosophy bridges intentional architectural layout planning with uncompromising on-site craftsmanship. From initial spatial planning and 3D architectural visualisation to modular joinery, false ceiling acoustics, lighting design, and civil construction on private plots—every single dimension is considered inch by inch.
@@ -104,7 +104,7 @@ export default function AboutSection({ onBookClick }) {
             <div className="p-6 rounded-xl bg-charcoal-dark border border-champagne/20 text-center hover:border-champagne/50 transition-all duration-300 group">
               <Award className="w-6 h-6 text-champagne mx-auto mb-2 group-hover:scale-110 transition-transform" />
               <p className="text-xs uppercase tracking-widest text-ivory/60 mb-1.5 font-mono">Delivered Residences</p>
-              <p className="font-serif text-xl sm:text-2xl text-champagne font-semibold mb-1">150+ Projects</p>
+              <p className="font-serif text-xl sm:text-2xl text-champagne font-semibold mb-1">100+ Projects</p>
               <p className="text-[11px] text-ivory/60 font-light">Completed Across 4 Cities</p>
             </div>
 
@@ -112,13 +112,13 @@ export default function AboutSection({ onBookClick }) {
               <ShieldCheck className="w-6 h-6 text-champagne mx-auto mb-2 group-hover:scale-110 transition-transform" />
               <p className="text-xs uppercase tracking-widest text-ivory/60 mb-1.5 font-mono">Accreditations</p>
               <p className="font-serif text-xl sm:text-2xl text-champagne font-semibold mb-1">Licensed &amp; Certified</p>
-              <p className="text-[11px] text-ivory/60 font-light">COA Registered &amp; ISO Standards</p>
+              <p className="text-[11px] text-ivory/60 font-light">UDYAM Registered &amp; ISO Standards</p>
             </div>
 
             <div className="p-6 rounded-xl bg-charcoal-dark border border-champagne/20 text-center hover:border-champagne/50 transition-all duration-300 group">
               <Award className="w-6 h-6 text-champagne mx-auto mb-2 group-hover:scale-110 transition-transform" />
               <p className="text-xs uppercase tracking-widest text-ivory/60 mb-1.5 font-mono">Quality Assurance</p>
-              <p className="font-serif text-xl sm:text-2xl text-champagne font-semibold mb-1">Up to 10-Year Warranty</p>
+              <p className="font-serif text-xl sm:text-2xl text-champagne font-semibold mb-1">Up to 25-Year Warranty</p>
               <p className="text-[11px] text-ivory/60 font-light">BWP Marine Ply &amp; Hardware</p>
             </div>
           </div>

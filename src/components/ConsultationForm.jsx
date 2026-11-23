@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Send, Mail, CheckCircle2, AlertCircle, Phone, MessageSquare, Clock, Calendar } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Send, Mail, CheckCircle2, AlertCircle, Phone, MessageSquare, Clock, Calendar, Loader2 } from 'lucide-react';
 
-const CITIES = ["Hyderabad", "Bengaluru", "Tirupati", "Kurnool"];
+const RECIPIENT_EMAIL = "trinitycon.in@gmail.com";
+
+const CITIES = ["Banglore", "Hyderabad", "Tirupati", "Kurnool"];
 
 const PROPERTY_TYPES = [
   "Apartment",
@@ -36,7 +38,7 @@ export default function ConsultationForm({ prefilledCity = '', prefilledTheme = 
   const [formData, setFormData] = useState({
     fullName: '',
     mobile: '',
-    city: prefilledCity || 'Hyderabad',
+    city: prefilledCity || 'Banglore',
     locality: '',
     propertyType: 'Apartment',
     serviceRequired: 'Turnkey Home Interiors',
@@ -49,7 +51,10 @@ export default function ConsultationForm({ prefilledCity = '', prefilledTheme = 
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isEmailSending, setIsEmailSending] = useState(false);
   const [successStatus, setSuccessStatus] = useState(null);
+  const [submitError, setSubmitError] = useState(null);
+  const formRef = useRef(null);
 
   useEffect(() => {
     if (prefilledCity) {
@@ -68,16 +73,15 @@ export default function ConsultationForm({ prefilledCity = '', prefilledTheme = 
     }
   }, [prefilledTheme]);
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
+  const handleFieldChange = (field, value) => {
     setFormData(prev => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value
+      [field]: value
     }));
 
     // Clear inline error on change
-    if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: null }));
+    if (errors[field]) {
+      setErrors(prev => ({ ...prev, [field]: null }));
     }
   };
 
@@ -155,22 +159,39 @@ Thank you.`;
     }, 400);
   };
 
-  // Email Submission
+  // Direct Background Email Submission (Zero external apps, Zero CORS/preflight issues)
   const handleEmailSubmit = (e) => {
     e.preventDefault();
     if (!validate()) return;
 
-    setIsSubmitting(true);
-    const message = formatMessageText();
-    const subject = encodeURIComponent("New Website Enquiry – Trinity Constructions & Interiors");
-    const body = encodeURIComponent(message);
-    const mailtoUrl = `mailto:trinitycon.in@gmail.com?subject=${subject}&body=${body}`;
+    setIsEmailSending(true);
+    setSubmitError(null);
+    setSuccessStatus(null);
 
-    setSuccessStatus('email');
-    setTimeout(() => {
-      window.location.href = mailtoUrl;
-      setIsSubmitting(false);
-    }, 400);
+    try {
+      if (formRef.current) {
+        formRef.current.submit();
+      }
+
+      // Smooth transition to confirmed status
+      setTimeout(() => {
+        setIsEmailSending(false);
+        setSuccessStatus('email');
+        setErrors({});
+        setFormData(prev => ({
+          ...prev,
+          fullName: '',
+          mobile: '',
+          locality: '',
+          message: '',
+          consent: false
+        }));
+      }, 1200);
+    } catch (err) {
+      console.error('Email submission error:', err);
+      setIsEmailSending(false);
+      setSubmitError('Unable to send enquiry directly at this moment. Please connect via WhatsApp or call us directly at +91 6309255122.');
+    }
   };
 
   return (
@@ -198,7 +219,7 @@ Thank you.`;
                 Trinity Consultation Desk
               </h3>
               <p className="text-xs sm:text-sm text-ivory/70 font-light leading-relaxed mb-8">
-                Share your floor plans, plot measurements, or interior vision. We operate across Hyderabad, Bengaluru, Tirupati, and Kurnool with transparent material schedules.
+                Share your floor plans, plot measurements, or interior vision. We operate across Banglore, Hyderabad, Tirupati, and Kurnool with transparent material schedules.
               </p>
 
               <div className="space-y-5 text-xs text-ivory/80">
@@ -245,8 +266,99 @@ Thank you.`;
             </div>
           </div>
 
+          {/* Invisible background target for seamless direct POST (Zero CORS restrictions) */}
+          <iframe
+            name="trinity_form_target"
+            id="trinity_form_target"
+            title="Trinity Direct Submission Bridge"
+            style={{ display: 'none', position: 'absolute', width: 0, height: 0, border: 'none' }}
+          />
+
           {/* Right Column: Interactive Form */}
-          <form className="lg:col-span-8 space-y-6" noValidate>
+          <form
+            ref={formRef}
+            action={`https://formsubmit.co/${RECIPIENT_EMAIL}`}
+            method="POST"
+            target="trinity_form_target"
+            className="lg:col-span-8 space-y-6"
+            noValidate
+          >
+            {/* FormSubmit Parameters & Customized Email Context */}
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+            <input
+              type="hidden"
+              name="_subject"
+              value={`✨ New Client Consultation Request: ${formData.fullName.trim() || 'Prospective Homeowner'} (${formData.city}) – Trinity Interiors`}
+            />
+
+            {/* Structured Business Context for the Recipient */}
+            <input
+              type="hidden"
+              name="Inquiry Type"
+              value="New Client Consultation Request"
+            />
+            <input
+              type="hidden"
+              name="Customer Interest"
+              value={`Prospective client is showing strong interest in Trinity Interiors & Construction for ${formData.serviceRequired} in ${formData.city} and has requested a personal site consultation.`}
+            />
+            <input
+              type="hidden"
+              name="Client Full Name"
+              value={formData.fullName.trim()}
+            />
+            <input
+              type="hidden"
+              name="Mobile Number (Call / WhatsApp)"
+              value={`+91 ${formData.mobile.trim()}`}
+            />
+            <input
+              type="hidden"
+              name="Project City"
+              value={formData.city}
+            />
+            <input
+              type="hidden"
+              name="Locality / Site Address"
+              value={formData.locality.trim()}
+            />
+            <input
+              type="hidden"
+              name="Property Architecture"
+              value={formData.propertyType}
+            />
+            <input
+              type="hidden"
+              name="Interior Service Required"
+              value={formData.serviceRequired}
+            />
+            <input
+              type="hidden"
+              name="Estimated Investment Budget"
+              value={formData.budget || 'Not specified'}
+            />
+            <input
+              type="hidden"
+              name="Target Handover Timeline"
+              value={formData.possessionDate || 'Immediate / To be discussed during consultation'}
+            />
+            <input
+              type="hidden"
+              name="Preferred Discussion Time"
+              value={formData.contactTime}
+            />
+            <input
+              type="hidden"
+              name="Specific Requirements & Vision"
+              value={formData.message.trim() || 'No additional notes provided.'}
+            />
+            <input
+              type="hidden"
+              name="Lead Origin"
+              value="Official Trinity Website Consultation Desk (trinitycon.in)"
+            />
+
             {/* Row 1: Full Name & Mobile */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
@@ -255,9 +367,8 @@ Thank you.`;
                 </label>
                 <input
                   type="text"
-                  name="fullName"
                   value={formData.fullName}
-                  onChange={handleChange}
+                  onChange={(e) => handleFieldChange('fullName', e.target.value)}
                   placeholder="e.g. Aditi Rao"
                   className={`w-full bg-charcoal border rounded px-4 py-3 text-sm text-ivory placeholder-ivory/30 focus:outline-none transition-colors ${
                     errors.fullName ? 'border-champagne-light ring-1 ring-champagne' : 'border-champagne/30 focus:border-champagne'
@@ -278,9 +389,8 @@ Thank you.`;
                 </label>
                 <input
                   type="tel"
-                  name="mobile"
                   value={formData.mobile}
-                  onChange={handleChange}
+                  onChange={(e) => handleFieldChange('mobile', e.target.value)}
                   placeholder="10-digit Indian mobile (e.g. 9876543210)"
                   maxLength={10}
                   className={`w-full bg-charcoal border rounded px-4 py-3 text-sm text-ivory placeholder-ivory/30 focus:outline-none transition-colors ${
@@ -307,9 +417,8 @@ Thank you.`;
                   City <span className="text-champagne">*</span>
                 </label>
                 <select
-                  name="city"
                   value={formData.city}
-                  onChange={handleChange}
+                  onChange={(e) => handleFieldChange('city', e.target.value)}
                   className="w-full bg-charcoal border border-champagne/30 rounded px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne transition-colors"
                   required
                 >
@@ -331,9 +440,8 @@ Thank you.`;
                 </label>
                 <input
                   type="text"
-                  name="locality"
                   value={formData.locality}
-                  onChange={handleChange}
+                  onChange={(e) => handleFieldChange('locality', e.target.value)}
                   placeholder="e.g. Jubilee Hills, Whitefield, etc."
                   className={`w-full bg-charcoal border rounded px-4 py-3 text-sm text-ivory placeholder-ivory/30 focus:outline-none transition-colors ${
                     errors.locality ? 'border-champagne-light ring-1 ring-champagne' : 'border-champagne/30 focus:border-champagne'
@@ -356,9 +464,8 @@ Thank you.`;
                   Property Type <span className="text-champagne">*</span>
                 </label>
                 <select
-                  name="propertyType"
                   value={formData.propertyType}
-                  onChange={handleChange}
+                  onChange={(e) => handleFieldChange('propertyType', e.target.value)}
                   className="w-full bg-charcoal border border-champagne/30 rounded px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne transition-colors"
                   required
                 >
@@ -373,9 +480,8 @@ Thank you.`;
                   Service Required <span className="text-champagne">*</span>
                 </label>
                 <select
-                  name="serviceRequired"
                   value={formData.serviceRequired}
-                  onChange={handleChange}
+                  onChange={(e) => handleFieldChange('serviceRequired', e.target.value)}
                   className="w-full bg-charcoal border border-champagne/30 rounded px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne transition-colors"
                   required
                 >
@@ -393,9 +499,8 @@ Thank you.`;
                   Approximate Budget <span className="text-ivory/40 font-normal">(Optional)</span>
                 </label>
                 <select
-                  name="budget"
                   value={formData.budget}
-                  onChange={handleChange}
+                  onChange={(e) => handleFieldChange('budget', e.target.value)}
                   className="w-full bg-charcoal border border-champagne/30 rounded px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne transition-colors"
                 >
                   {BUDGETS.map(b => (
@@ -411,9 +516,8 @@ Thank you.`;
                 <div className="relative">
                   <input
                     type="date"
-                    name="possessionDate"
                     value={formData.possessionDate}
-                    onChange={handleChange}
+                    onChange={(e) => handleFieldChange('possessionDate', e.target.value)}
                     className="w-full bg-charcoal border border-champagne/30 rounded px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne transition-colors [color-scheme:dark]"
                   />
                 </div>
@@ -449,10 +553,9 @@ Thank you.`;
                 Anything Else We Should Know? <span className="text-ivory/40 font-normal">(Optional)</span>
               </label>
               <textarea
-                name="message"
                 rows={3}
                 value={formData.message}
-                onChange={handleChange}
+                onChange={(e) => handleFieldChange('message', e.target.value)}
                 placeholder="Number of rooms, design aesthetics preferred, specific project timeline or site conditions..."
                 className="w-full bg-charcoal border border-champagne/30 rounded px-4 py-3 text-sm text-ivory placeholder-ivory/30 focus:outline-none focus:border-champagne transition-colors"
               />
@@ -463,9 +566,8 @@ Thank you.`;
               <label className="flex items-start gap-3 cursor-pointer text-xs text-ivory/80 leading-relaxed select-none">
                 <input
                   type="checkbox"
-                  name="consent"
                   checked={formData.consent}
-                  onChange={handleChange}
+                  onChange={(e) => handleFieldChange('consent', e.target.checked)}
                   className="mt-0.5 w-4 h-4 rounded border-champagne/40 bg-charcoal accent-champagne focus:ring-0"
                   required
                 />
@@ -485,9 +587,9 @@ Thank you.`;
             <div className="pt-4 flex flex-col sm:flex-row gap-4">
               <button
                 type="button"
-                disabled={isSubmitting}
+                disabled={isSubmitting || isEmailSending}
                 onClick={handleWhatsAppSubmit}
-                className="btn-luxury-gold flex-1 py-4 px-6 rounded text-xs tracking-widest font-semibold flex items-center justify-center gap-2 group shadow-luxury"
+                className="btn-luxury-gold flex-1 py-4 px-6 rounded text-xs tracking-widest font-semibold flex items-center justify-center gap-2 group shadow-luxury disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>{isSubmitting ? 'Opening WhatsApp...' : 'Request Consultation'}</span>
@@ -495,22 +597,54 @@ Thank you.`;
 
               <button
                 type="button"
-                disabled={isSubmitting}
+                disabled={isSubmitting || isEmailSending}
                 onClick={handleEmailSubmit}
-                className="btn-luxury-outline py-4 px-6 rounded text-xs tracking-widest font-semibold flex items-center justify-center gap-2 hover:bg-champagne/10"
+                className="btn-luxury-outline py-4 px-6 rounded text-xs tracking-widest font-semibold flex items-center justify-center gap-2 hover:bg-champagne/10 disabled:opacity-60 disabled:cursor-not-allowed transition-all"
               >
-                <Mail className="w-4 h-4" />
-                <span>Send Enquiry via Email</span>
+                {isEmailSending ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-champagne" />
+                    <span>Sending Enquiry...</span>
+                  </>
+                ) : (
+                  <>
+                    <Mail className="w-4 h-4" />
+                    <span>Send Enquiry via Email</span>
+                  </>
+                )}
               </button>
             </div>
 
-            {/* Success Feedback Banner */}
-            {successStatus && (
-              <div className="p-4 rounded-lg bg-champagne/15 border border-champagne text-xs text-ivory flex items-center gap-3">
+            {/* Email Success Feedback Banner */}
+            {successStatus === 'email' && (
+              <div className="p-5 rounded-xl bg-champagne/15 border border-champagne text-ivory flex items-start gap-3.5 shadow-luxury animate-fadeIn">
+                <CheckCircle2 className="w-6 h-6 text-champagne shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-serif text-champagne font-medium mb-1">
+                    Enquiry Delivered Directly
+                  </p>
+                  <p className="text-xs sm:text-sm text-ivory/90 leading-relaxed font-light">
+                    Thank you for contacting Trinity Constructions | Interiors. Your consultation request has been received. Our team will contact you shortly.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* WhatsApp Success Feedback Banner */}
+            {successStatus === 'whatsapp' && (
+              <div className="p-4 rounded-lg bg-champagne/15 border border-champagne text-xs text-ivory flex items-center gap-3 animate-fadeIn">
                 <CheckCircle2 className="w-5 h-5 text-champagne shrink-0" />
                 <p>
-                  Enquiry formatted successfully! Opening your {successStatus === 'whatsapp' ? 'WhatsApp application' : 'email draft'} to deliver your project requirements to Trinity at +91 6309255122.
+                  Opening WhatsApp with your pre-composed consultation details directly addressed to Trinity architects at +91 6309255122.
                 </p>
+              </div>
+            )}
+
+            {/* Error Feedback Banner */}
+            {submitError && (
+              <div className="p-4 rounded-lg bg-red-950/40 border border-red-500/50 text-xs text-red-200 flex items-center gap-3 animate-fadeIn">
+                <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+                <p>{submitError}</p>
               </div>
             )}
           </form>

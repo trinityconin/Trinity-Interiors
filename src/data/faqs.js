@@ -5,7 +5,7 @@ export const faqsData = [
   },
   {
     question: "Is the site visit free?",
-    answer: "[ADD: Company policy on site visit charges]. Please contact Trinity at +91 6309255122 or trinitycon.in@gmail.com for specific site visit terms for your city and project location."
+    answer: "Depends upon Location. Please contact Trinity at +91 6309255122 or trinitycon.in@gmail.com for specific site visit terms for your city and project location."
   },
   {
     question: "How is the price decided?",
@@ -17,7 +17,7 @@ export const faqsData = [
   },
   {
     question: "Which areas do you serve?",
-    answer: "We actively take enquiries and execute turnkey projects across four key cities: Hyderabad, Bengaluru, Tirupati, and Kurnool. For specific locality coverage or projects located near these hubs, please speak with our team."
+    answer: "We actively take enquiries and execute turnkey projects across four key cities: Banglore, Hyderabad, Tirupati, and Kurnool. For specific locality coverage or projects located near these hubs, please speak with our team."
   }
 ];
 

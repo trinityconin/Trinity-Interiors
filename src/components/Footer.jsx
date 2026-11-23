@@ -33,7 +33,7 @@ export default function Footer({ onCitySelect, onBookClick }) {
                 "Designed with vision. Crafted with purpose. Defined by Trinity."
               </p>
               <p className="text-xs text-ivory/70 font-light mt-2 max-w-sm leading-relaxed">
-                Interiors and residential construction in Hyderabad, Bengaluru, Tirupati and Kurnool.
+                Interiors and residential construction in Banglore, Hyderabad, Tirupati, and Kurnool.
               </p>
             </div>
 
@@ -81,8 +81,18 @@ export default function Footer({ onCitySelect, onBookClick }) {
                 </button>
               </li>
               <li>
+                <button onClick={() => onCitySelect('Banglore')} className="hover:text-champagne transition-colors">
+                  Banglore Interiors
+                </button>
+              </li>
+              <li>
                 <button onClick={() => onCitySelect('Hyderabad')} className="hover:text-champagne transition-colors">
                   Hyderabad Interiors
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onCitySelect('Tirupati')} className="hover:text-champagne transition-colors">
+                  Tirupati Interiors
                 </button>
               </li>
               <li>
@@ -107,7 +117,7 @@ export default function Footer({ onCitySelect, onBookClick }) {
               Service Locations
             </h4>
             <ul className="space-y-2.5 text-xs text-ivory/80">
-              {["Hyderabad", "Bengaluru", "Tirupati", "Kurnool"].map(city => (
+              {["Banglore", "Hyderabad", "Tirupati", "Kurnool"].map(city => (
                 <li key={city}>
                   <button
                     onClick={() => onCitySelect(city)}
@@ -141,12 +151,13 @@ export default function Footer({ onCitySelect, onBookClick }) {
               </p>
               <p className="flex items-center gap-2">
                 <Clock className="w-3.5 h-3.5 text-champagne shrink-0" />
-                <span>9 AM – 10 PM</span>
+                <span>9:00 AM – 10:00 PM (Mon – Sun) </span>
               </p>
 
               {/* Editable Placeholders from requirements */}
               <div className="pt-2 text-[11px] text-ivory/50 space-y-1">
-                <p>Kurnool - 518004 Andhra Pradesh</p>
+                <p>Trinity Interiors
+                  14-42, Dhanalakshmi Nagar, M.R Palli PS, Avilala, S.V.University, Tirupati (Urban), Tirupati- 517502, Andhra Pradesh</p>
                 {/* <p>[ADD: GSTIN or registration details, if the client wants them displayed]</p> */}
               </div>
             </div>

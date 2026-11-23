@@ -1,17 +1,17 @@
 export const locationsData = [
   {
+    city: "Banglore",
+    tagline: "Karnataka Hub",
+    localities: "All localities in Banglore",
+    cta: "Enquire About Banglore",
+    image: "/Living room styles/Midnight Blue & Platinum theme.jpg"
+  },
+  {
     city: "Hyderabad",
     tagline: "Telangana Hub",
     localities: "All localities in Hyderabad",
     cta: "Explore Hyderabad Interiors",
     image: "/Living room styles/Royal Terracotta & Ochre.jpg"
-  },
-  {
-    city: "Bengaluru",
-    tagline: "Karnataka Hub",
-    localities: "All localities in Bengaluru",
-    cta: "Enquire About Bengaluru",
-    image: "/Living room styles/Midnight Blue & Platinum theme.jpg"
   },
   {
     city: "Tirupati",
@@ -28,4 +28,3 @@ export const locationsData = [
     image: "/Living room styles/Ivory & Jute.jpg"
   }
 ];
-

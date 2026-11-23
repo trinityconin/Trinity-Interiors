@@ -51,7 +51,7 @@ export default function ProjectsSection({ onBookClick }) {
         </div>
 
         {/* Portfolio Showcase Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {projectsData.map((project, idx) => (
             <div
               key={project.id}
@@ -88,13 +88,13 @@ export default function ProjectsSection({ onBookClick }) {
               </div>
 
               {/* Project Details */}
-              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-2xl font-serif font-light text-ivory mb-2 group-hover:text-champagne transition-colors">
+                  <h3 className="text-xl sm:text-2xl lg:text-lg xl:text-xl font-serif font-light text-ivory mb-2 group-hover:text-champagne transition-colors leading-snug">
                     {project.title}
                   </h3>
 
-                  <div className="space-y-2 text-xs text-ivory/70 mb-4">
+                  <div className="space-y-1.5 text-xs text-ivory/70 mb-4">
                     <p className="flex items-center gap-2">
                       <MapPin className="w-3.5 h-3.5 text-champagne shrink-0" />
                       <span>City: <strong className="font-mono text-champagne font-semibold text-xs tracking-wide">{project.city}</strong></span>
@@ -106,7 +106,7 @@ export default function ProjectsSection({ onBookClick }) {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-champagne/15 text-xs">
+                <div className="pt-3.5 border-t border-champagne/15 text-xs">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-champagne block mb-1">
                     Delivered Scope
                   </span>

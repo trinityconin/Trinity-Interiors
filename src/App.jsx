@@ -10,7 +10,6 @@ import TestimonialsSection from './components/TestimonialsSection';
 import AboutSection from './components/AboutSection';
 import FAQSection from './components/FAQSection';
 import ConsultationForm from './components/ConsultationForm';
-import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 
@@ -79,9 +78,6 @@ export default function App() {
 
         {/* 10. Lead Generation - Consultation Form */}
         <ConsultationForm prefilledCity={selectedCity} prefilledTheme={selectedTheme} />
-
-        {/* 11. Final Closing CTA */}
-        <FinalCTA onBookClick={() => scrollToConsultation()} />
       </main>
 
       {/* Footer */}

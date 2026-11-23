@@ -387,9 +387,9 @@ export default function HeroSection({ onBookClick, onExploreProjects }) {
             {/* Serving Locations in Pure White */}
             <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm tracking-wider text-white font-medium drop-shadow-[0_3px_12px_rgba(0,0,0,1)]">
               <span className="text-white font-bold uppercase text-[11px] tracking-architectural">Serving:</span>
-              <span>Hyderabad</span>
+              <span>Banglore</span>
               <span className="text-white/60">·</span>
-              <span>Bengaluru</span>
+              <span>Hyderabad</span>
               <span className="text-white/60">·</span>
               <span>Tirupati</span>
               <span className="text-white/60">·</span>

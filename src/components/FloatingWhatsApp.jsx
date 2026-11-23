@@ -14,7 +14,7 @@ export default function FloatingWhatsApp() {
         <div className="hidden sm:flex items-center gap-2.5 bg-charcoal/95 text-ivory text-xs px-3.5 py-2 rounded-full border border-champagne/35 shadow-luxury-dark backdrop-blur-md animate-fadeIn mr-1">
           <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
           <span className="font-light tracking-wide">
-            Direct Line: <strong className="font-medium text-champagne">6309255122</strong>
+            Direct Line: <strong className="font-medium text-champagne">+91 6309255122</strong>
           </span>
           <button
             onClick={() => setShowTooltip(false)}
@@ -37,13 +37,13 @@ export default function FloatingWhatsApp() {
 
         {/* Desktop Hover Tooltip */}
         <span className="hidden sm:block absolute right-16 px-2.5 py-1 bg-charcoal text-ivory text-[11px] font-mono rounded border border-champagne/30 shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10">
-          Call 6309255122
+          Call +91 6309255122
         </span>
 
         {/* Action Anchor */}
         <a
-          href="tel:6309255122"
-          aria-label="Direct Phone Call to Trinity Constructions at 6309255122"
+          href="tel:+916309255122"
+          aria-label="Direct Phone Call to Trinity Constructions at +91 6309255122"
           className="relative w-12 h-12 rounded-full bg-charcoal text-champagne border-2 border-champagne shadow-[0_4px_18px_rgba(0,0,0,0.35)] hover:bg-champagne hover:text-charcoal hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-champagne focus:ring-offset-2"
         >
           <Phone className="w-5 h-5 transition-transform" />
@@ -61,7 +61,7 @@ export default function FloatingWhatsApp() {
 
         {/* Desktop Hover Tooltip */}
         <span className="hidden sm:block absolute right-20 px-2.5 py-1 bg-charcoal text-ivory text-[11px] font-mono rounded border border-champagne/30 shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10">
-          WhatsApp 6309255122
+          WhatsApp +91 6309255122
         </span>
 
         {/* Main WhatsApp Button */}
@@ -72,18 +72,14 @@ export default function FloatingWhatsApp() {
           aria-label="Chat on WhatsApp with Trinity (+91 6309255122)"
           className="relative w-14 h-14 sm:w-[58px] sm:h-[58px] rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.48)] hover:shadow-[0_10px_32px_rgba(37,211,102,0.7)] hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 animate-subtle-bob"
         >
-          {/* Exact Speech Bubble Circular Ring Glyph from User Reference */}
+          {/* Official WhatsApp Logo Icon */}
           <svg
-            viewBox="0 0 48 48"
+            viewBox="0 0 24 24"
             className="w-7 h-7 sm:w-8 sm:h-8 fill-white"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
-            <path
-              fillRule="evenodd"
-              clipRule="evenodd"
-              d="M24 9.5C32.008 9.5 38.5 15.992 38.5 24C38.5 32.008 32.008 38.5 24 38.5C21.68 38.5 19.49 37.95 17.55 36.98L11 39L13.08 32.72C11.16 30.28 10 27.28 10 24C10 15.992 16.492 9.5 24 9.5ZM24 16.8C20.024 16.8 16.8 20.024 16.8 24C16.8 27.976 20.024 31.2 24 31.2C27.976 31.2 31.2 27.976 31.2 24C31.2 20.024 27.976 16.8 24 16.8Z"
-            />
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
           </svg>
         </a>
       </div>

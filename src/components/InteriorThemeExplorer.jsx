@@ -83,7 +83,7 @@ export default function InteriorThemeExplorer({ onBookClick }) {
                   )}
                 </div>
 
-                <h4 className={`text-xs font-serif font-medium truncate transition-colors ${
+                <h4 className={`text-xs font-serif font-medium leading-snug line-clamp-2 transition-colors ${
                   isCurrent ? 'text-champagne-light font-semibold' : 'text-ivory'
                 }`}>
                   {theme.name}
