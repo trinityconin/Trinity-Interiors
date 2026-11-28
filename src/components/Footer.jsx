@@ -19,12 +19,14 @@ export default function Footer({ onCitySelect, onBookClick }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-champagne/15">
           {/* Column 1: Brand & Tagline (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-ivory/95 inline-block p-2 rounded-sm border border-champagne/30 shadow-sm">
+            <div>
               <img
                 src={LOGO_SRC}
                 alt="Trinity Constructions & Interiors"
                 className="h-14 w-auto object-contain"
                 loading="lazy"
+                decoding="async"
+                fetchPriority="low"
               />
             </div>
 
@@ -78,26 +80,6 @@ export default function Footer({ onCitySelect, onBookClick }) {
               <li>
                 <button onClick={() => scrollTo('#about')} className="hover:text-champagne transition-colors">
                   About Trinity
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onCitySelect('Banglore')} className="hover:text-champagne transition-colors">
-                  Banglore Interiors
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onCitySelect('Hyderabad')} className="hover:text-champagne transition-colors">
-                  Hyderabad Interiors
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onCitySelect('Tirupati')} className="hover:text-champagne transition-colors">
-                  Tirupati Interiors
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onCitySelect('Kurnool')} className="hover:text-champagne transition-colors">
-                  Kurnool Interiors
                 </button>
               </li>
               <li>
@@ -156,8 +138,8 @@ export default function Footer({ onCitySelect, onBookClick }) {
 
               {/* Editable Placeholders from requirements */}
               <div className="pt-2 text-[11px] text-ivory/50 space-y-1">
-                <p>Trinity Interiors
-                  14-42, Dhanalakshmi Nagar, M.R Palli PS, Avilala, S.V.University, Tirupati (Urban), Tirupati- 517502, Andhra Pradesh</p>
+                <p><strong>Trinity Interiors</strong></p>
+                <p>14-42, Dhanalakshmi Nagar, M.R Palli PS, Avilala, S.V.University, Tirupati (Urban), Tirupati- 517502, Andhra Pradesh</p>
                 {/* <p>[ADD: GSTIN or registration details, if the client wants them displayed]</p> */}
               </div>
             </div>
@@ -172,7 +154,7 @@ export default function Footer({ onCitySelect, onBookClick }) {
           </p>
         </div>
       </div>
-    </footer>
+    </footer >
   );
 }
 

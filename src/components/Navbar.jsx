@@ -41,11 +41,10 @@ export default function Navbar({ onBookClick }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-charcoal/95 backdrop-blur-md py-1.5 md:py-2 border-b border-champagne/20 shadow-luxury-dark'
-            : 'bg-charcoal/80 backdrop-blur-sm py-2 md:py-2.5 border-b border-champagne/10'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+          ? 'bg-charcoal/95 backdrop-blur-md py-1.5 md:py-2 border-b border-champagne/20 shadow-luxury-dark'
+          : 'bg-charcoal/80 backdrop-blur-sm py-2 md:py-2.5 border-b border-champagne/10'
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
           {/* Logo Lockup: Clean Transparent Emblem + Architectural Typography */}
@@ -63,10 +62,12 @@ export default function Navbar({ onBookClick }) {
                   filter: 'invert(1) drop-shadow(0 2px 8px rgba(0,0,0,0.8))'
                 }}
                 loading="eager"
+                fetchPriority="high"
+                decoding="sync"
               />
             </div>
             <div className="flex flex-col text-left">
-              <span className="font-serif tracking-widest text-xs md:text-sm text-ivory font-semibold group-hover:text-champagne transition-colors leading-none">
+              <span className="font-serif pl-11 tracking-widest text-xs md:text-sm text-ivory font-semibold group-hover:text-champagne transition-colors leading-none">
                 TRINITY
               </span>
               <span className="text-[7.5px] md:text-[8.5px] uppercase tracking-architectural text-champagne font-mono mt-0.5">
@@ -131,9 +132,8 @@ export default function Navbar({ onBookClick }) {
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-charcoal-dark/95 backdrop-blur-xl transition-all duration-300 md:hidden flex flex-col justify-between p-6 pt-20 ${
-          mobileMenuOpen ? 'opacity-100 pointer-events-auto translate-x-0' : 'opacity-0 pointer-events-none translate-x-full'
-        }`}
+        className={`fixed inset-0 z-40 bg-charcoal-dark/95 backdrop-blur-xl transition-all duration-300 md:hidden flex flex-col justify-between p-6 pt-20 ${mobileMenuOpen ? 'opacity-100 pointer-events-auto translate-x-0' : 'opacity-0 pointer-events-none translate-x-full'
+          }`}
       >
         <div className="flex flex-col space-y-4">
           <p className="text-[10px] uppercase tracking-architectural text-champagne/70 font-semibold border-b border-champagne/15 pb-2">

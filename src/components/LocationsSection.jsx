@@ -32,6 +32,8 @@ export default function LocationsSection({ onCitySelect }) {
                   alt={loc.city}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                   loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
                 <div className="absolute top-4 left-4">

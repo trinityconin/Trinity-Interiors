@@ -6,10 +6,20 @@ export const projectsData = [
     city: "Banglore",
     projectType: "Modular Joinery & Kitchen",
     scope: "Modular joinery, wooden finish, Aristo-cum-wooden carcassing.",
-    image: encodeURI("/Spaces designed around your lifestyle/Modular Kitchens.png"),
+    image: encodeURI("/Spaces that speak/Banglore 01.jpeg"),
+    images: [
+      encodeURI("/Spaces that speak/Banglore 01.jpeg"),
+      encodeURI("/Spaces that speak/Banglore 02.jpeg"),
+      encodeURI("/Spaces that speak/Banglore 03.jpeg"),
+      encodeURI("/Spaces that speak/Banglore 04.jpeg"),
+      encodeURI("/Spaces that speak/Banglore 05.jpeg")
+    ],
     gallery: [
-      encodeURI("/Spaces designed around your lifestyle/Modular Kitchens.png"),
-      encodeURI("/Spaces designed around your lifestyle/Turnkey Home Interior.png")
+      encodeURI("/Spaces that speak/Banglore 01.jpeg"),
+      encodeURI("/Spaces that speak/Banglore 02.jpeg"),
+      encodeURI("/Spaces that speak/Banglore 03.jpeg"),
+      encodeURI("/Spaces that speak/Banglore 04.jpeg"),
+      encodeURI("/Spaces that speak/Banglore 05.jpeg")
     ],
     aspect: "landscape",
     description: "A contemporary bespoke residence in Banglore defined by precision modular joinery, refined wooden finishes, and specialized Aristo-cum-wooden carcassing."
@@ -21,10 +31,20 @@ export const projectsData = [
     city: "Hyderabad",
     projectType: "Master Suite & Wardrobes",
     scope: "Architecturally designed ceilings and vanities, Aristo wardrobes.",
-    image: encodeURI("/Spaces that speak/Hyderabad_Client.png"),
+    image: encodeURI("/Spaces that speak/Hyderabad 04.jpeg"),
+    images: [
+      encodeURI("/Spaces that speak/Hyderabad 04.jpeg"),
+      encodeURI("/Spaces that speak/Hyderabad 01.jpeg"),
+      encodeURI("/Spaces that speak/Hyderabad 02.jpeg"),
+      encodeURI("/Spaces that speak/Hyderabad 03.jpeg"),
+      encodeURI("/Spaces that speak/Hyderabad 05.jpeg")
+    ],
     gallery: [
-      encodeURI("/Spaces that speak/Hyderabad_Client.png"),
-      encodeURI("/Spaces designed around your lifestyle/Wardrobes and Storage.png")
+      encodeURI("/Spaces that speak/Hyderabad 04.jpeg"),
+      encodeURI("/Spaces that speak/Hyderabad 01.jpeg"),
+      encodeURI("/Spaces that speak/Hyderabad 02.jpeg"),
+      encodeURI("/Spaces that speak/Hyderabad 03.jpeg"),
+      encodeURI("/Spaces that speak/Hyderabad 05.jpeg")
     ],
     aspect: "landscape",
     description: "An opulent master bedroom suite in Hyderabad defined by tailored floor-to-ceiling glass wardrobes with integrated LED illumination, multi-tiered curved ceiling details, and rich velvet panelling."
@@ -36,10 +56,20 @@ export const projectsData = [
     city: "Tirupati",
     projectType: "Modular Kitchen & Dining",
     scope: "Modular joinery and quartz surfaces, island counter, crockery units.",
-    image: encodeURI("/Spaces that speak/Tirupati_Client.png"),
+    image: encodeURI("/Spaces that speak/Tirupati 04.jpeg"),
+    images: [
+      encodeURI("/Spaces that speak/Tirupati 04.jpeg"),
+      encodeURI("/Spaces that speak/Tirupati 01.jpeg"),
+      encodeURI("/Spaces that speak/Tirupati 02.jpeg"),
+      encodeURI("/Spaces that speak/Tirupati 03.jpeg"),
+      encodeURI("/Spaces that speak/Tirupati 05.jpeg")
+    ],
     gallery: [
-      encodeURI("/Spaces that speak/Tirupati_Client.png"),
-      encodeURI("/Spaces designed around your lifestyle/Modular Kitchens.png")
+      encodeURI("/Spaces that speak/Tirupati 04.jpeg"),
+      encodeURI("/Spaces that speak/Tirupati 01.jpeg"),
+      encodeURI("/Spaces that speak/Tirupati 02.jpeg"),
+      encodeURI("/Spaces that speak/Tirupati 03.jpeg"),
+      encodeURI("/Spaces that speak/Tirupati 05.jpeg")
     ],
     aspect: "landscape",
     description: "An ergonomic, bespoke culinary space in Tirupati blending artisan sage cabinetry, warm walnut tall units, waterfall quartz island counter, and handmade ceramic zellige tilework."
@@ -51,10 +81,20 @@ export const projectsData = [
     city: "Kurnool",
     projectType: "Turnkey Villa Interiors",
     scope: "Modular joinery, wardrobes, fluted paneling, and edged ceilings.",
-    image: encodeURI("/Spaces that speak/Kurnool_Client.png"),
+    image: encodeURI("/Spaces that speak/Kurnool 01.jpeg"),
+    images: [
+      encodeURI("/Spaces that speak/Kurnool 01.jpeg"),
+      encodeURI("/Spaces that speak/Kurnool 02.jpeg"),
+      encodeURI("/Spaces that speak/Kurnool 03.jpeg"),
+      encodeURI("/Spaces that speak/Kurnool 04.jpeg"),
+      encodeURI("/Spaces that speak/Kurnool 05.jpeg")
+    ],
     gallery: [
-      encodeURI("/Spaces that speak/Kurnool_Client.png"),
-      encodeURI("/Spaces designed around your lifestyle/Turnkey Home Interior.png")
+      encodeURI("/Spaces that speak/Kurnool 01.jpeg"),
+      encodeURI("/Spaces that speak/Kurnool 02.jpeg"),
+      encodeURI("/Spaces that speak/Kurnool 03.jpeg"),
+      encodeURI("/Spaces that speak/Kurnool 04.jpeg"),
+      encodeURI("/Spaces that speak/Kurnool 05.jpeg")
     ],
     aspect: "landscape",
     description: "A high-character luxury living suite in Kurnool featuring Italian marble flooring, bespoke curved emerald seating, walnut fluted TV wall panelling, and integrated warm cove lighting."

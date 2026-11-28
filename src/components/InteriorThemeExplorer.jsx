@@ -44,7 +44,9 @@ export default function InteriorThemeExplorer({ onBookClick }) {
                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-in-out ${
                   idx === activeIndex ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-102 z-0'
                 }`}
-                loading={idx === 0 ? "eager" : "lazy"}
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
               />
             ))}
           </div>

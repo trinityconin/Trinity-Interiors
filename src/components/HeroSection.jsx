@@ -109,15 +109,11 @@ export default function HeroSection({ onBookClick, onExploreProjects }) {
     ctx.restore();
   }, []);
 
-  // Preload frames and initial classic image
+  // Preload frames progressively: Frame 1 immediately, then on-demand & idle chunking
   useEffect(() => {
     let isCancelled = false;
 
-    // Preload initial and final pristine living room image
-    const finalPristineImg = new Image();
-    finalPristineImg.src = LIVING_ROOM_FINAL_IMAGE;
-
-    // Load first and last transformation sequence frames
+    // Load Frame 1 immediately with high priority
     const firstImg = new Image();
     firstImg.src = getFramePath(1);
     firstImg.onload = () => {
@@ -127,34 +123,59 @@ export default function HeroSection({ onBookClick, onExploreProjects }) {
       setIsReady(true);
     };
 
-    const lastImg = new Image();
-    lastImg.src = getFramePath(TOTAL_FRAMES);
-    lastImg.onload = () => {
-      if (isCancelled) return;
-      imagesCacheRef.current[TOTAL_FRAMES] = lastImg;
+    // Helper to safely load and cache a single frame
+    const loadFrame = (frameNum) => {
+      if (imagesCacheRef.current[frameNum] || frameNum < 1 || frameNum > TOTAL_FRAMES) return;
+      const img = new Image();
+      img.src = getFramePath(frameNum);
+      img.onload = () => {
+        if (isCancelled) return;
+        imagesCacheRef.current[frameNum] = img;
+        if (activeFrameRef.current === frameNum) {
+          renderFrame(frameNum);
+        }
+      };
+      imagesCacheRef.current[frameNum] = img;
     };
 
-    const loadRemaining = () => {
-      for (let i = 2; i <= TOTAL_FRAMES; i++) {
-        if (!imagesCacheRef.current[i]) {
-          const img = new Image();
-          img.src = getFramePath(i);
-          img.onload = () => {
-            if (isCancelled) return;
-            imagesCacheRef.current[i] = img;
-            if (activeFrameRef.current === i) {
-              renderFrame(i);
-            }
-          };
-        }
+    // Load next immediate frames (2-8) gently so beginning of scroll is instantaneous
+    const initialBatchTimer = setTimeout(() => {
+      if (isCancelled) return;
+      for (let i = 2; i <= 8; i++) {
+        loadFrame(i);
+      }
+    }, 500);
+
+    // Progressively buffer remaining frames in idle chunks of 6 without saturating the network
+    let chunkTimer;
+    let nextChunkStart = 9;
+    const CHUNK_SIZE = 6;
+
+    const loadNextChunk = () => {
+      if (isCancelled || nextChunkStart > TOTAL_FRAMES) return;
+      for (let i = nextChunkStart; i < nextChunkStart + CHUNK_SIZE && i <= TOTAL_FRAMES; i++) {
+        loadFrame(i);
+      }
+      nextChunkStart += CHUNK_SIZE;
+      if (nextChunkStart <= TOTAL_FRAMES) {
+        chunkTimer = setTimeout(loadNextChunk, 250);
       }
     };
 
-    const timer = setTimeout(loadRemaining, 30);
+    // Start background idle buffering after critical UI assets have fully rendered
+    const idleTimer = setTimeout(() => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(loadNextChunk, { timeout: 3000 });
+      } else {
+        loadNextChunk();
+      }
+    }, 1800);
 
     return () => {
       isCancelled = true;
-      clearTimeout(timer);
+      clearTimeout(initialBatchTimer);
+      clearTimeout(idleTimer);
+      clearTimeout(chunkTimer);
     };
   }, [renderFrame]);
 
@@ -167,9 +188,27 @@ export default function HeroSection({ onBookClick, onExploreProjects }) {
     return () => window.removeEventListener('resize', handleResize);
   }, [renderFrame]);
 
-  // Pinned scroll-driven synchronization
+  // Pinned scroll-driven synchronization with dynamic on-demand frame prefetching
   useEffect(() => {
     let ticking = false;
+
+    // Prefetch a sliding window of frames around active scroll position
+    const prefetchNearbyFrames = (centerFrame) => {
+      for (let offset = -2; offset <= 10; offset++) {
+        const target = centerFrame + offset;
+        if (target >= 1 && target <= TOTAL_FRAMES && !imagesCacheRef.current[target]) {
+          const img = new Image();
+          img.src = getFramePath(target);
+          img.onload = () => {
+            imagesCacheRef.current[target] = img;
+            if (activeFrameRef.current === target) {
+              renderFrame(target);
+            }
+          };
+          imagesCacheRef.current[target] = img;
+        }
+      }
+    };
 
     const handleScroll = () => {
       if (!ticking) {
@@ -198,6 +237,7 @@ export default function HeroSection({ onBookClick, onExploreProjects }) {
           setScrollProgress(progress);
           activeFrameRef.current = frameIndex;
           renderFrame(frameIndex);
+          prefetchNearbyFrames(frameIndex);
 
           ticking = false;
         });
@@ -249,6 +289,9 @@ export default function HeroSection({ onBookClick, onExploreProjects }) {
           <img
             src={LIVING_ROOM_FINAL_IMAGE}
             alt="Trinity Luxury Living Room - Initial"
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
             style={{
               opacity: initialImageOpacity,
               transition: 'opacity 0.25s ease-out',
@@ -261,6 +304,8 @@ export default function HeroSection({ onBookClick, onExploreProjects }) {
           <img
             src={LIVING_ROOM_FINAL_IMAGE}
             alt="Trinity Luxury Living Room - Final"
+            loading="lazy"
+            decoding="async"
             style={{
               opacity: finalImageOpacity,
               transition: 'opacity 0.25s ease-out',
@@ -289,6 +334,9 @@ export default function HeroSection({ onBookClick, onExploreProjects }) {
               <img
                 src={LOGO_SRC}
                 alt="Trinity Constructions & Interiors Emblem"
+                loading="eager"
+                fetchPriority="high"
+                decoding="sync"
                 className="h-32 sm:h-40 md:h-52 w-auto object-contain transition-transform duration-500 hover:scale-105"
                 style={{
                   filter: 'drop-shadow(0 0 10px rgba(255, 205, 60, 0.95)) drop-shadow(0 0 25px rgba(235, 168, 36, 0.85)) drop-shadow(0 0 50px rgba(200, 140, 25, 0.6)) drop-shadow(0 0 75px rgba(182, 120, 15, 0.4))'

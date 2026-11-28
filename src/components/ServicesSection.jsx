@@ -78,6 +78,8 @@ export default function ServicesSection({ onBookClick }) {
                   alt={service.title}
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
                   loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300" />
 

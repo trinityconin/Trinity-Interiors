@@ -36,7 +36,6 @@ export default defineConfig({
             const targetPrefixes = [
               '/Logo',
               '/Living room styles',
-              '/Trinity annimation photos for home page',
               '/Spaces designed around your lifestyle',
               '/Home Page Annimation 2',
               '/Home Initial and Final Images',
@@ -81,7 +80,6 @@ export default defineConfig({
             const folders = [
               'Logo',
               'Living room styles',
-              'Trinity annimation photos for home page',
               'Spaces designed around your lifestyle',
               'Home Page Annimation 2',
               'Home Initial and Final Images',

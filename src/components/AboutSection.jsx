@@ -9,35 +9,17 @@ export default function AboutSection({ onBookClick }) {
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Main Grid: Editorial Architecture Presentation */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-20">
-          {/* Left Column: Image & Logo Lockup */}
+          {/* Left Column: Trinity Brand Emblem Banner */}
           <div className="lg:col-span-5 relative">
-            <div className="relative rounded-2xl overflow-hidden border border-champagne/30 shadow-luxury-dark bg-charcoal-dark">
+            <div className="relative rounded-2xl overflow-hidden border border-champagne/30 shadow-luxury-dark bg-white flex items-center justify-center p-6 sm:p-8">
               <img
-                src="/Living room styles/Royal Terracotta & Ochre.jpg"
-                alt="Trinity Architectural Craftsmanship"
-                className="w-full aspect-[4/5] object-cover"
+                src={LOGO_SRC}
+                alt="Trinity Constructions & Interiors - Designed with vision. Crafted with purpose. Defined by Trinity."
+                className="w-full h-auto aspect-square object-contain"
                 loading="lazy"
+                decoding="async"
+                fetchPriority="low"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent" />
-
-              {/* Logo Lockup Overlay */}
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl glass-charcoal border border-champagne/30 flex items-center gap-4">
-                <div className="bg-ivory p-2 rounded-sm shrink-0">
-                  <img
-                    src={LOGO_SRC}
-                    alt="Trinity Logo Emblem"
-                    className="h-12 w-auto object-contain"
-                  />
-                </div>
-                <div>
-                  <p className="text-[10px] font-mono uppercase tracking-widest text-champagne">
-                    Trinity Signature Standard
-                  </p>
-                  <p className="text-xs font-serif italic text-ivory/90 leading-tight mt-0.5">
-                    "Designed with vision. Crafted with purpose. Defined by Trinity."
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -103,7 +85,7 @@ export default function AboutSection({ onBookClick }) {
 
             <div className="p-6 rounded-xl bg-charcoal-dark border border-champagne/20 text-center hover:border-champagne/50 transition-all duration-300 group">
               <Award className="w-6 h-6 text-champagne mx-auto mb-2 group-hover:scale-110 transition-transform" />
-              <p className="text-xs uppercase tracking-widest text-ivory/60 mb-1.5 font-mono">Delivered Residences</p>
+              <p className="text-xs uppercase tracking-widest text-ivory/60 mb-1.5 font-mono">Experienced Residences</p>
               <p className="font-serif text-xl sm:text-2xl text-champagne font-semibold mb-1">100+ Projects</p>
               <p className="text-[11px] text-ivory/60 font-light">Completed Across 4 Cities</p>
             </div>
