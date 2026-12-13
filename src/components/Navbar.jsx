@@ -94,7 +94,7 @@ export default function Navbar({ onBookClick }) {
           {/* Action CTAs */}
           <div className="hidden md:flex items-center space-x-3">
             <a
-              href="https://wa.me/916309255122"
+              href="https://wa.me/919494192310"
               target="_blank"
               rel="noopener noreferrer"
               className="text-ivory/80 hover:text-champagne text-[11px] uppercase tracking-wider flex items-center gap-1.5 py-1.5 px-2.5 border border-champagne/20 rounded hover:border-champagne/50 transition-all"

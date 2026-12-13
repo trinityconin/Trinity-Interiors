@@ -30,7 +30,7 @@ A modern, cinematic, and interactive frontend landing page for **Trinity Constru
 - **Multi-City Hubs**: Hyderabad, Bengaluru, Tirupati, and Kurnool cards with one-click form prefilling.
 - **High-Conversion Consultation Desk**:
   - 10-digit Indian phone number validation (`/^[6-9]\d{9}$/`).
-  - One-click WhatsApp message generation directly addressed to `+91 6309255122`.
+  - One-click WhatsApp message generation directly addressed to `+91 94941 92310`.
   - Formatted mailto generator targeting `trinitycon.in@gmail.com`.
 - **Floating WhatsApp Desk**: Bottom-right floating quick-action button rendered in the approved Champagne Gold / Charcoal palette.
 

@@ -1,11 +1,11 @@
 export const faqsData = [
   {
     question: "How do I book a consultation or site visit?",
-    answer: "You can book directly by filling out the consultation form below, or by clicking the WhatsApp button to chat directly with our team at +91 6309255122. We will coordinate a suitable date and time to discuss your property plans, review floor layouts, and schedule a site measurement."
+    answer: "You can book directly by filling out the consultation form below, or by clicking the WhatsApp button to chat directly with our team at +91 94941 92310. We will coordinate a suitable date and time to discuss your property plans, review floor layouts, and schedule a site measurement."
   },
   {
     question: "Is the site visit free?",
-    answer: "Depends upon Location. Please contact Trinity at +91 6309255122 or trinitycon.in@gmail.com for specific site visit terms for your city and project location."
+    answer: "Depends upon Location. Please contact Trinity at +91 94941 92310 or trinitycon.in@gmail.com for specific site visit terms for your city and project location."
   },
   {
     question: "How is the price decided?",

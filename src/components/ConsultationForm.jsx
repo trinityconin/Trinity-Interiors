@@ -149,7 +149,7 @@ Thank you.`;
     setIsSubmitting(true);
     const message = formatMessageText();
     const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/916309255122?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.me/919494192310?text=${encodedMessage}`;
 
     // Show instant success feedback
     setSuccessStatus('whatsapp');
@@ -190,7 +190,7 @@ Thank you.`;
     } catch (err) {
       console.error('Email submission error:', err);
       setIsEmailSending(false);
-      setSubmitError('Unable to send enquiry directly at this moment. Please connect via WhatsApp or call us directly at +91 6309255122.');
+      setSubmitError('Unable to send enquiry directly at this moment. Please connect via WhatsApp or call us directly at +91 94941 92310.');
     }
   };
 
@@ -229,9 +229,9 @@ Thank you.`;
                   </div>
                   <div>
                     <span className="text-[10px] uppercase font-mono tracking-widest text-champagne/70 block">Direct Line</span>
-                    <a href="tel:+916309255122" className="hover:text-champagne transition-colors font-mono text-sm">
-                      +91 6309255122
-                    </a>
+                      <a href="tel:+919494192310" className="hover:text-champagne transition-colors font-mono text-sm">
+                        +91 94941 92310
+                      </a>
                   </div>
                 </div>
 
@@ -370,9 +370,8 @@ Thank you.`;
                   value={formData.fullName}
                   onChange={(e) => handleFieldChange('fullName', e.target.value)}
                   placeholder="e.g. Aditi Rao"
-                  className={`w-full bg-charcoal border rounded px-4 py-3 text-sm text-ivory placeholder-ivory/30 focus:outline-none transition-colors ${
-                    errors.fullName ? 'border-champagne-light ring-1 ring-champagne' : 'border-champagne/30 focus:border-champagne'
-                  }`}
+                  className={`w-full bg-charcoal border rounded px-4 py-3 text-sm text-ivory placeholder-ivory/30 focus:outline-none transition-colors ${errors.fullName ? 'border-champagne-light ring-1 ring-champagne' : 'border-champagne/30 focus:border-champagne'
+                    }`}
                   required
                 />
                 {errors.fullName && (
@@ -393,9 +392,8 @@ Thank you.`;
                   onChange={(e) => handleFieldChange('mobile', e.target.value)}
                   placeholder="10-digit Indian mobile (e.g. 9876543210)"
                   maxLength={10}
-                  className={`w-full bg-charcoal border rounded px-4 py-3 text-sm text-ivory placeholder-ivory/30 focus:outline-none transition-colors ${
-                    errors.mobile ? 'border-champagne-light ring-1 ring-champagne' : 'border-champagne/30 focus:border-champagne'
-                  }`}
+                  className={`w-full bg-charcoal border rounded px-4 py-3 text-sm text-ivory placeholder-ivory/30 focus:outline-none transition-colors ${errors.mobile ? 'border-champagne-light ring-1 ring-champagne' : 'border-champagne/30 focus:border-champagne'
+                    }`}
                   required
                 />
                 <span className="text-[10px] text-ivory/50 mt-1 block">
@@ -443,9 +441,8 @@ Thank you.`;
                   value={formData.locality}
                   onChange={(e) => handleFieldChange('locality', e.target.value)}
                   placeholder="e.g. Jubilee Hills, Whitefield, etc."
-                  className={`w-full bg-charcoal border rounded px-4 py-3 text-sm text-ivory placeholder-ivory/30 focus:outline-none transition-colors ${
-                    errors.locality ? 'border-champagne-light ring-1 ring-champagne' : 'border-champagne/30 focus:border-champagne'
-                  }`}
+                  className={`w-full bg-charcoal border rounded px-4 py-3 text-sm text-ivory placeholder-ivory/30 focus:outline-none transition-colors ${errors.locality ? 'border-champagne-light ring-1 ring-champagne' : 'border-champagne/30 focus:border-champagne'
+                    }`}
                   required
                 />
                 {errors.locality && (
@@ -535,11 +532,10 @@ Thank you.`;
                     key={time}
                     type="button"
                     onClick={() => setFormData(p => ({ ...p, contactTime: time }))}
-                    className={`py-2 px-3 rounded text-xs font-mono uppercase tracking-wider border transition-all ${
-                      formData.contactTime === time
+                    className={`py-2 px-3 rounded text-xs font-mono uppercase tracking-wider border transition-all ${formData.contactTime === time
                         ? 'bg-champagne text-charcoal border-champagne font-semibold shadow-sm'
                         : 'bg-charcoal border-champagne/25 text-ivory/70 hover:border-champagne/50'
-                    }`}
+                      }`}
                   >
                     {time}
                   </button>
@@ -635,7 +631,7 @@ Thank you.`;
               <div className="p-4 rounded-lg bg-champagne/15 border border-champagne text-xs text-ivory flex items-center gap-3 animate-fadeIn">
                 <CheckCircle2 className="w-5 h-5 text-champagne shrink-0" />
                 <p>
-                  Opening WhatsApp with your pre-composed consultation details directly addressed to Trinity architects at +91 6309255122.
+                  Opening WhatsApp with your pre-composed consultation details directly addressed to Trinity architects at +91 94941 92310.
                 </p>
               </div>
             )}
